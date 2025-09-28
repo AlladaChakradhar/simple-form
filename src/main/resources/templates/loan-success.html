@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Loan Submitted</title>
+</head>
+<body>
+<h2 th:text="${message}"></h2>
+<div th:if="${creditScore != null}">
+    <p>Your Credit Score: <span th:text="${creditScore}"></span></p>
+</div>
+<a href="/loan/apply">Submit Another Application</a>
+</body>
+</html>

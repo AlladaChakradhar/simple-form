@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Search Template</title>
+</head>
+<body>
+<h2>Enter Template Name</h2>
+<form th:action="@{/template/search}" method="post">
+    <input type="text" name="templateName" placeholder="Template Name" required />
+    <button type="submit">Load Template</button>
+</form>
+</body>
+</html>

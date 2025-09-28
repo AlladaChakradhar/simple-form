@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Loan Application</title>
+</head>
+<body>
+<h2>Loan Application Form</h2>
+<form th:action="@{/loan/apply}" th:object="${loanApplication}" method="post">
+    Name: <input type="text" th:field="*{applicantName}" required/><br/><br/>
+    Email: <input type="email" th:field="*{email}" required/><br/><br/>
+    Loan Amount: <input type="number" step="0.01" th:field="*{loanAmount}" required/><br/><br/>
+    Purpose: <input type="text" th:field="*{loanPurpose}" required/><br/><br/>
+
+    <div th:if="${activeProfile.contains('prod')}">
+        <label>National ID:</label>
+        <input type="text" th:field="*{nationalId}" /><br/><br/>
+    </div>
+    <button type="submit">Apply</button>
+</form>
+</body>
+</html>
